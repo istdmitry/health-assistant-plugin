@@ -1,0 +1,19 @@
+# Never commit user-specific config
+plugins/*/config/services.yaml
+plugins/*/config/*.local.yaml
+
+# Never commit health data
+data/
+oura-cache/
+
+# OS / editor crud
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Env
+.env
+.env.local

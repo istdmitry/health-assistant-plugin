@@ -1,0 +1,56 @@
+# Health Assistant — Specialist Configuration
+
+active_specialists:
+  - cardiologist
+  - endocrinologist
+  - gastroenterologist
+  - hematologist
+  - nephrologist
+  - nutritionist
+  - pulmonologist
+  - psychiatrist
+  - oncologist
+
+# Data validity windows (days). -1 = never expires.
+data_validity:
+  lab_results:
+    complete_blood_count: 90
+    lipid_panel: 180
+    glucose_hba1c: 90
+    thyroid: 180
+    kidney_function: 180
+    liver_function: 180
+    tumor_markers: 365
+    vitamins: 180
+    autoimmune: 365
+    hormones: 180
+    infection: 90
+  medical_docs:
+    discharge_summary: -1
+    prescription: 90
+    referral: 180
+    imaging: 365
+    checkup: 365
+    vaccination: -1
+    ecg: 365
+  oura:
+    daily: 1
+    trend_7d: 7
+    trend_30d: 30
+
+# Lab category → specialist routing
+category_routing:
+  lipid_panel: [cardiologist, endocrinologist]
+  glucose_metabolism: [endocrinologist]
+  liver_function: [gastroenterologist]
+  kidney_function: [nephrologist]
+  complete_blood_count: [hematologist]
+  thyroid: [endocrinologist]
+  tumor_markers: [oncologist]
+  vitamins_minerals: [nutritionist]
+  inflammatory: [gp]
+  autoimmune: [endocrinologist, hematologist]
+  hormones: [endocrinologist]
+  cardiac_markers: [cardiologist]
+  respiratory: [pulmonologist]
+  mental_health: [psychiatrist]

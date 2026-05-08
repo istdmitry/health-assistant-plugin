@@ -1,0 +1,26 @@
+# Health Assistant — Active Services (TEMPLATE)
+# Copy this file to services.yaml and fill in your own paths/providers.
+# The real services.yaml is gitignored and stays on your machine.
+#
+# Agent loads adapters/{role}/{provider}.md for each active provider.
+
+# Paths — point these to your own folders
+data_dir: "<absolute-path-to-your-health-data-dir>"     # where the plugin stores parsed reports, profiles, snapshots
+source_dir: "<absolute-path-to-your-medical-docs-dir>"  # raw scans/PDFs from clinics; plugin reads from here
+
+wearables:
+  - provider: oura
+    version: v2
+    # env: OURA_PERSONAL_TOKEN (set in ~/.claude/settings.json or your shell)
+    cache_dir: oura-cache
+    auto_fetch: true
+
+evidence:
+  - provider: healthcare-data-hub
+    type: mcp
+    tools: [pubmed_search, fda_drug_lookup, clinical_trials_search, lookup_icd_code, calculate_bmi, health_topics, medrxiv_search, ncbi_bookshelf_search]
+    note: "Plugin-scoped MCP — auto-installed via npx-y healthcare-mcp on first run"
+
+tasks:
+  - provider: todoist-via-planner
+    # routed through 8Hats Planner agent keywords; requires 8hats-planner plugin installed

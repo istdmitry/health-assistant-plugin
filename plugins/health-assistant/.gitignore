@@ -1,0 +1,21 @@
+# Local config — copy services.yaml.example to services.yaml and fill your paths
+config/services.yaml
+*.local.yaml
+*.local.json
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# OS / editor crud
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local data — never commit health data
+data/
+oura-cache/

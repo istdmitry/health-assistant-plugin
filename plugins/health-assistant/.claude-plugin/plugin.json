@@ -1,0 +1,8 @@
+{
+  "name": "health-assistant",
+  "description": "Personal medical assistant — MDT specialists, GP synthesizer, Oura integration, evidence-based health analysis",
+  "version": "0.1.0",
+  "author": {
+    "name": "Dmitry Istomin"
+  }
+}

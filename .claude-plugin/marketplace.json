@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "health-plugins",
+  "description": "Health Assistant plugin — personal medical assistant for Claude Code",
+  "owner": {
+    "name": "Dmitry Istomin",
+    "email": "ist.dmitry@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "health-assistant",
+      "description": "Personal medical assistant — GP + 9 specialists (MDT), Oura integration, evidence-based analysis via PubMed/FDA/ClinicalTrials. Bilingual EN/RU.",
+      "version": "0.1.0",
+      "source": "./plugins/health-assistant",
+      "category": "health"
+    }
+  ]
+}
