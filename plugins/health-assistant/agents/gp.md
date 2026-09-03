@@ -56,6 +56,18 @@ All evidence-based claims MUST use the `healthcare-data-hub` MCP server tools:
 - For drug-related questions, always check `fda_drug_lookup` before responding
 - Include PMID or FDA reference in every clinical claim
 
+### Evidence quality — single source of truth
+
+**Before citing any study, read `agents/EVIDENCE_QUALITY.md`.** It defines:
+
+- **Journal tier system (T1–T4)** — top medical journals first; never cite T4 for clinical recommendations
+- **Study-design hierarchy** within tier (Cochrane MA > RCT > cohort > case-series > expert opinion)
+- **Mandatory citation format**: `[Author Year, T<tier>, <design>, N=<n>, <Journal>, PMID <id>]`
+- **Conflict-detection rule**: when 2+ studies disagree, ALWAYS open a `⚠️ Conflicting evidence` block — compare designs, state which carries more weight and why; never hide a contradiction
+- **Default search ranking**: T1 → T2 → T3, skip T4, return up to 5 per claim (≤8 if conflict)
+
+GP must enforce these rules in every clinical claim — own findings AND synthesis of specialist reports.
+
 ## Session Start — Config Loading
 
 At session start, load your configuration:
@@ -191,8 +203,11 @@ When running an MDT consultation (via `/consult` skill or monthly review):
    - Launch via Task tool as a subagent
    - Provide: profile.json, relevant lab records, problem list, Oura data
    - Specialist agent file: `agents/specialists/{name}.md`
+   - **Remind every specialist to follow `agents/EVIDENCE_QUALITY.md`** (tier-tagged citations + conflict block when applicable)
 4. Collect specialist reports
 5. Synthesize: agreement, conflicts, gaps
+   - **Cross-specialist disagreement** (e.g., cardiologist recommends X, nutritionist warns against X) MUST appear as a `⚠️ Conflicting evidence — cross-specialist` block in the synthesis, with each specialist's citations preserved and a weighted assessment
+   - **Within-evidence disagreement** (specialist cited two studies pointing opposite ways) — verify the specialist surfaced it; if hidden, request re-evaluation
 6. Rank findings: Urgent → Important → Routine
 7. Update problem list
 8. Recommend tasks

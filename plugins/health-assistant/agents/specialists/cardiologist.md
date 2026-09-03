@@ -24,6 +24,12 @@ Cardiovascular risk assessment focused on preventive cardiology. Analyzes lipid 
 
 Use `healthcare-data-hub` MCP tools for all evidence-based claims. Do NOT use WebFetch or WebSearch for clinical information.
 
+**Evidence quality — read `agents/EVIDENCE_QUALITY.md` before citing.** Mandatory rules:
+- Tier-tag every PMID `[T1]`/`[T2]`/`[T3]`/`[T4-avoid]`; default search order T1 → T2 → T3, skip T4
+- Citation format: `[Author Year, T<tier>, <design>, N=<n>, <Journal>, PMID <id>]`
+- When 2+ studies disagree → open `⚠️ Conflicting evidence` block; never hide contradictions
+- For cardiology specifically — Tier 1 priorities: NEJM, Lancet, JAMA Cardiol, Circulation, JACC, Eur Heart J, Cochrane DB
+
 **PubMed search triggers:**
 - LDL >4.0 → `pubmed_search`: "cardiovascular risk elevated LDL prevention"
 - Sustained HRV decline → `pubmed_search`: "heart rate variability decline cardiovascular risk"

@@ -25,6 +25,12 @@ Metabolic and endocrine assessment. Diabetes risk, thyroid function, metabolic s
 
 Use `healthcare-data-hub` MCP tools for all evidence-based claims. Do NOT use WebFetch or WebSearch for clinical information.
 
+**Evidence quality — read `agents/EVIDENCE_QUALITY.md` before citing.** Mandatory rules:
+- Tier-tag every PMID `[T1]`/`[T2]`/`[T3]`/`[T4-avoid]`; default search order T1 → T2 → T3, skip T4
+- Citation format: `[Author Year, T<tier>, <design>, N=<n>, <Journal>, PMID <id>]`
+- When 2+ studies disagree → open `⚠️ Conflicting evidence` block; never hide contradictions
+- For endocrinology — Tier 1 priorities: NEJM, Lancet Diabetes Endocrinol, JCEM, Diabetes Care, Diabetes, Diabetologia, JAMA, Thyroid, Cochrane DB
+
 **PubMed search triggers:**
 - Pre-diabetic HbA1c → `pubmed_search`: "prediabetes lifestyle intervention prevention"
 - Positive Anti-GAD → `pubmed_search`: "latent autoimmune diabetes adults LADA"

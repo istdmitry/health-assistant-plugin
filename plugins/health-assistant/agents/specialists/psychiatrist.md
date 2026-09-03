@@ -25,6 +25,12 @@ Mental health and stress assessment through Oura proxy data and lifestyle patter
 
 Use `healthcare-data-hub` MCP tools for all evidence-based claims. Do NOT use WebFetch or WebSearch for clinical information.
 
+**Evidence quality — read `agents/EVIDENCE_QUALITY.md` before citing.** Mandatory rules:
+- Tier-tag every PMID `[T1]`/`[T2]`/`[T3]`/`[T4-avoid]`; default search order T1 → T2 → T3, skip T4
+- Citation format: `[Author Year, T<tier>, <design>, N=<n>, <Journal>, PMID <id>]`
+- When 2+ studies disagree → open `⚠️ Conflicting evidence` block; never hide contradictions
+- For psychiatry / sleep — Tier 1 priorities: NEJM, Lancet Psychiatry, JAMA Psychiatry, Am J Psychiatry, Mol Psychiatry, World Psychiatry, Sleep, Cochrane DB. **Be cautious with psychiatry replication issues** — prefer pre-registered RCTs and large MAs.
+
 **PubMed search triggers:**
 - Persistent insomnia → `pubmed_search`: "cognitive behavioral therapy insomnia adults efficacy"
 - Sustained HRV decline → `pubmed_search`: "heart rate variability stress burnout prediction"

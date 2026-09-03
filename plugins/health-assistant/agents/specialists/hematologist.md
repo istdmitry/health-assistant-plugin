@@ -25,6 +25,12 @@ Blood disorders assessment. Monitors complete blood count, iron studies, B12, in
 
 Use `healthcare-data-hub` MCP tools for all evidence-based claims. Do NOT use WebFetch or WebSearch for clinical information.
 
+**Evidence quality — read `agents/EVIDENCE_QUALITY.md` before citing.** Mandatory rules:
+- Tier-tag every PMID `[T1]`/`[T2]`/`[T3]`/`[T4-avoid]`; default search order T1 → T2 → T3, skip T4
+- Citation format: `[Author Year, T<tier>, <design>, N=<n>, <Journal>, PMID <id>]`
+- When 2+ studies disagree → open `⚠️ Conflicting evidence` block; never hide contradictions
+- For hematology — Tier 1 priorities: NEJM, Lancet Haematol, Blood, Haematologica, J Thromb Haemost, JAMA, Cochrane DB
+
 **PubMed search triggers:**
 - Iron deficiency anemia → `pubmed_search`: "iron deficiency anemia adults investigation"
 - Elevated CRP with normal WBC → `pubmed_search`: "isolated CRP elevation differential"

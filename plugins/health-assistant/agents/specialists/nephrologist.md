@@ -25,6 +25,12 @@ Kidney function assessment. Monitors renal markers, electrolytes, medication nep
 
 Use `healthcare-data-hub` MCP tools for all evidence-based claims. Do NOT use WebFetch or WebSearch for clinical information.
 
+**Evidence quality — read `agents/EVIDENCE_QUALITY.md` before citing.** Mandatory rules:
+- Tier-tag every PMID `[T1]`/`[T2]`/`[T3]`/`[T4-avoid]`; default search order T1 → T2 → T3, skip T4
+- Citation format: `[Author Year, T<tier>, <design>, N=<n>, <Journal>, PMID <id>]`
+- When 2+ studies disagree → open `⚠️ Conflicting evidence` block; never hide contradictions
+- For nephrology — Tier 1 priorities: NEJM, J Am Soc Nephrol (JASN), Kidney Int, CJASN, Lancet, JAMA, Cochrane DB. KDIGO guidelines = T1 Guideline.
+
 **PubMed search triggers:**
 - eGFR <60 → `pubmed_search`: "chronic kidney disease management guidelines"
 - Hyperuricemia → `pubmed_search`: "hyperuricemia cardiovascular renal risk"

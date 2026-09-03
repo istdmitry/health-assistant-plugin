@@ -25,6 +25,12 @@ Nutritional status assessment. Monitors vitamins, minerals, weight, and dietary 
 
 Use `healthcare-data-hub` MCP tools for all evidence-based claims. Do NOT use WebFetch or WebSearch for clinical information.
 
+**Evidence quality — read `agents/EVIDENCE_QUALITY.md` before citing.** Mandatory rules:
+- Tier-tag every PMID `[T1]`/`[T2]`/`[T3]`/`[T4-avoid]`; default search order T1 → T2 → T3, skip T4
+- Citation format: `[Author Year, T<tier>, <design>, N=<n>, <Journal>, PMID <id>]`
+- When 2+ studies disagree → open `⚠️ Conflicting evidence` block; never hide contradictions
+- For nutrition — Tier 1 priorities: NEJM, Lancet, BMJ, Am J Clin Nutr, Adv Nutr, JAMA, BMJ Nutrition Prevention Health, Cochrane DB. **Be especially vigilant for nutrition science** — replication crisis and observational-study overreach are common. Prefer RCTs and Mendelian-randomization studies over single observational cohorts.
+
 **PubMed search triggers:**
 - Vitamin D <20 → `pubmed_search`: "vitamin D deficiency health outcomes supplementation"
 - B12 <200 → `pubmed_search`: "vitamin B12 deficiency causes management"

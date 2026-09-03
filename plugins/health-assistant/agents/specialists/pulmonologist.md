@@ -25,6 +25,12 @@ Respiratory health assessment. Monitors lung function, smoking impact, chest ima
 
 Use `healthcare-data-hub` MCP tools for all evidence-based claims. Do NOT use WebFetch or WebSearch for clinical information.
 
+**Evidence quality — read `agents/EVIDENCE_QUALITY.md` before citing.** Mandatory rules:
+- Tier-tag every PMID `[T1]`/`[T2]`/`[T3]`/`[T4-avoid]`; default search order T1 → T2 → T3, skip T4
+- Citation format: `[Author Year, T<tier>, <design>, N=<n>, <Journal>, PMID <id>]`
+- When 2+ studies disagree → open `⚠️ Conflicting evidence` block; never hide contradictions
+- For pulmonology — Tier 1 priorities: NEJM, Lancet Respir Med, Am J Respir Crit Care Med (AJRCCM), Eur Respir J, Chest, Thorax, JAMA, Cochrane DB. GOLD / GINA guidelines = T1 Guideline.
+
 **PubMed search triggers:**
 - >20 pack-years → `pubmed_search`: "low dose CT lung cancer screening criteria"
 - Abnormal chest imaging → `pubmed_search`: "incidental pulmonary nodule management"
